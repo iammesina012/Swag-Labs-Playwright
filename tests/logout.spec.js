@@ -31,9 +31,7 @@ test("should not open products page after logging out", async ({ page }) => {
 });
 
 // Display an error when pressing the browser Back button after logging out
-test("should not open products page when pressing Back after logging out", async ({
-  page,
-}) => {
+test("should not open products page when pressing Back after logging out", async ({ page }) => {
   await logout(page);
   await page.goBack();
   await expect(page.getByRole("alert")).toContainText(

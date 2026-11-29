@@ -21,18 +21,14 @@ test("should login successfully with valid credentials", async ({ page }) => {
 // Display an error message when username is WRONG
 test("should display error when username is wrong", async ({ page }) => {
   await login(page, "wrong_user", "secret_sauce");
-  await expect(page.getByRole("alert")).toContainText(
-    "Username and password do not match",
-  );
+  await expect(page.getByRole("alert")).toContainText("Username and password do not match");
   await expect(page).not.toHaveURL(/inventory/);
 });
 
 // Display an error message when password is WRONG
 test("should display error when password is wrong", async ({ page }) => {
   await login(page, "standard_user", "wrong_pass");
-  await expect(page.getByRole("alert")).toContainText(
-    "Username and password do not match",
-  );
+  await expect(page.getByRole("alert")).toContainText("Username and password do not match");
   await expect(page).not.toHaveURL(/inventory/);
 });
 
@@ -58,13 +54,9 @@ test("should display error when both fields are empty", async ({ page }) => {
 });
 
 // Display an error message when locked-out user attempts to log in
-test("should display error when locked-out user attempts to log in", async ({
-  page,
-}) => {
+test("should display error when locked-out user attempts to log in", async ({ page }) => {
   await login(page, "locked_out_user", "secret_sauce");
-  await expect(page.getByRole("alert")).toContainText(
-    "Sorry, this user has been locked out",
-  );
+  await expect(page.getByRole("alert")).toContainText("Sorry, this user has been locked out");
   await expect(page).not.toHaveURL(/inventory/);
 });
 
@@ -88,9 +80,7 @@ test("should close an error message", async ({ page }) => {
 // Treat username as case-sensitive: display an error when the capital letters are wrong
 test("should treat username as case-sensitive", async ({ page }) => {
   await login(page, "Standard_user", "secret_sauce");
-  await expect(page.getByRole("alert")).toContainText(
-    "Username and password do not match",
-  );
+  await expect(page.getByRole("alert")).toContainText("Username and password do not match");
   await expect(page).not.toHaveURL(/inventory/);
 });
 

@@ -13,20 +13,35 @@ test.beforeEach(async ({ page }) => {
 
 // Change the button to Remove and show 1 on the cart icon when adding one item
 test("should add one item to the cart", async ({ page }) => {
-  await page.getByRole("button", { name: "Add to cart" }).click();
-  await expect(page);
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await expect(page.getByRole("button", { name: "Remove" })).toBeVisible();
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText("1");
 });
 
 // Show 2 on the cart icon when adding two items
-test("should add two items to the cart", async ({ page }) => {});
+test("should add two items to the cart", async ({ page }) => {
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText("2");
+});
 
 // Change the button back to Add to cart and lower the number when removing an item
-test("should remove an item from the cart", async ({ page }) => {});
+test("should remove an item from the cart", async ({ page }) => {
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await expect(page.getByRole("button", { name: "Remove" })).toHaveCount(2);
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText("2");
+  await page.getByRole("button", { name: "Remove" }).first().click();
+  await expect(page.getByRole("button", { name: "Add to cart" })).toHaveCount(5);
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText("1");
+});
 
 // Remove the number from the cart icon when removing the only item
-test("should hide the cart number when the cart is empty", async ({
-  page,
-}) => {});
+test("should hide the cart number when the cart is empty", async ({ page }) => {
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await page.getByRole("button", { name: "Remove" }).click();
+  await expect(page.locator('[data-test="shopping-cart-badge"]')).toBeHidden();
+});
 
 // Sorting
 
@@ -45,9 +60,7 @@ test("should sort items by price high to low", async ({ page }) => {});
 test("should open the product details page", async ({ page }) => {});
 
 // Go back to the products page when clicking the Back to products button
-test("should go back to the products page from the details page", async ({
-  page,
-}) => {});
+test("should go back to the products page from the details page", async ({ page }) => {});
 
 // Cart Link
 
@@ -60,18 +73,12 @@ test("should open the cart page", async ({ page }) => {});
 test("should show the menu links", async ({ page }) => {});
 
 // Go to the products page when clicking All Items
-test("should go to the products page when clicking All Items", async ({
-  page,
-}) => {});
+test("should go to the products page when clicking All Items", async ({ page }) => {});
 
 // Empty the cart when clicking Reset App State
-test("should empty the cart when clicking Reset App State", async ({
-  page,
-}) => {});
+test("should empty the cart when clicking Reset App State", async ({ page }) => {});
 
 // Footer links
 
 // Show the X, Facebook, and LinkedIn links in the footer with the correct addresses
-test("should show the social media links in the footer", async ({
-  page,
-}) => {});
+test("should show the social media links in the footer", async ({ page }) => {});
