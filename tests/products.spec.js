@@ -48,21 +48,51 @@ test("should hide the cart number when the cart is empty", async ({ page }) => {
 // Sort the items by name from A to Z
 test("should sort items by name A to Z", async ({ page }) => {
   await page.getByRole("combobox", { name: "Sort products" }).selectOption("az");
+
   const productNames = await page.locator(".inventory_item_name").allTextContents();
+
   const sortedNames = [...productNames].sort((a, b) => a.localeCompare(b));
+
   expect(productNames).toEqual(sortedNames);
 });
 // Sort the items by name from Z to A
 test("should sort items by name Z to A", async ({ page }) => {
   await page.getByRole("combobox", { name: "Sort products" }).selectOption("za");
+
   const productNames = await page.locator(".inventory_item_name").allTextContents();
+
   const sortedNames = [...productNames].sort((a, b) => b.localeCompare(a));
+
   expect(productNames).toEqual(sortedNames);
 });
 // Sort the items by price from low to high
-test("should sort items by price low to high", async ({ page }) => {});
+test("should sort items by price low to high", async ({ page }) => {
+  await page.getByRole("combobox", { name: "Sort products" }).selectOption("lohi");
+
+  const productPrices = await page.locator(".inventory_item_price").allTextContents();
+
+  const sortedPrices = [...productPrices]
+    .map((price) => Number(price.replace("$", "")))
+    .sort((a, b) => a - b);
+
+  const actualPrices = productPrices.map((price) => Number(price.replace("$", "")));
+
+  expect(actualPrices).toEqual(sortedPrices);
+});
 // Sort the items by price from high to low
-test("should sort items by price high to low", async ({ page }) => {});
+test("should sort items by price high to low", async ({ page }) => {
+  await page.getByRole("combobox", { name: "Sort products" }).selectOption("hilo");
+
+  const productPrices = await page.locator(".inventory_item_price").allTextContents();
+
+  const sortedPrices = [...productPrices]
+    .map((price) => Number(price.replace("$", "")))
+    .sort((a, b) => b - a);
+
+  const actualPrices = productPrices.map((price) => Number(price.replace("$", "")));
+
+  expect(actualPrices).toEqual(sortedPrices);
+});
 
 // Product Details
 
