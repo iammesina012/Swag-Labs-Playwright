@@ -46,7 +46,12 @@ test("should hide the cart number when the cart is empty", async ({ page }) => {
 // Sorting
 
 // Sort the items by name from A to Z
-test("should sort items by name A to Z", async ({ page }) => {});
+test("should sort items by name A to Z", async ({ page }) => {
+  await page.getByRole("combobox", { name: "Sort products" }).selectOption("az");
+  const productNames = await page.locator(".inventory_item_name").allTextContents();
+  const sortedNames = [...productNames].sort((a, b) => a.localeCompare(b));
+  expect(productNames).toEqual(sortedNames);
+});
 // Sort the items by name from Z to A
 test("should sort items by name Z to A", async ({ page }) => {});
 // Sort the items by price from low to high
