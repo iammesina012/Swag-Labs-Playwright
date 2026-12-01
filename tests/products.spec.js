@@ -53,7 +53,12 @@ test("should sort items by name A to Z", async ({ page }) => {
   expect(productNames).toEqual(sortedNames);
 });
 // Sort the items by name from Z to A
-test("should sort items by name Z to A", async ({ page }) => {});
+test("should sort items by name Z to A", async ({ page }) => {
+  await page.getByRole("combobox", { name: "Sort products" }).selectOption("za");
+  const productNames = await page.locator(".inventory_item_name").allTextContents();
+  const sortedNames = [...productNames].sort((a, b) => b.localeCompare(a));
+  expect(productNames).toEqual(sortedNames);
+});
 // Sort the items by price from low to high
 test("should sort items by price low to high", async ({ page }) => {});
 // Sort the items by price from high to low
